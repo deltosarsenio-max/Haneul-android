@@ -4,9 +4,7 @@ name: Build Haneul APK
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
-      - master
+    branches: [ main, master ]
 
 jobs:
   build:
@@ -22,15 +20,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Configurar Gradle
+      - name: Instalar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
+      - name: Verificar arquivos do projeto
+        run: |
+          ls -la
+          ls -la app
+
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Aceitar licenças Android
+      - name: Aceitar licenças
         run: yes | sdkmanager --licenses
 
       - name: Instalar Android 35
@@ -46,3 +49,4 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
