@@ -30,8 +30,10 @@ jobs:
           ls -la
           ls -la app
 
-      - name: Configurar Android SDK
+           - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Aceitar licenças Android
         shell: bash
