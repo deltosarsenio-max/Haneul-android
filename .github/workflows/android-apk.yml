@@ -4,11 +4,14 @@ name: Build Haneul APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
@@ -24,17 +27,14 @@ jobs:
         with:
           gradle-version: '8.7'
 
-     - name: Configurar Android SDK
-  uses: android-actions/setup-android@v3
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
 
-- name: Aceitar licenças Android
-  run: |
-    set +o pipefail
-    yes | sdkmanager --licenses
-    set -o pipefail
+      - name: Aceitar licenças Android
+        run: yes | sdkmanager --licenses
 
-- name: Instalar Android 35
-  run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Instalar Android 35
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - name: Compilar APK
         run: gradle assembleDebug --no-daemon
