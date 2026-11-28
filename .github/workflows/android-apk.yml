@@ -24,11 +24,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
+     - name: Configurar Android SDK
+  uses: android-actions/setup-android@v3
 
-      - name: Instalar Android 35
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+- name: Aceitar licenças Android
+  run: |
+    set +o pipefail
+    yes | sdkmanager --licenses
+    set -o pipefail
+
+- name: Instalar Android 35
+  run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - name: Compilar APK
         run: gradle assembleDebug --no-daemon
