@@ -25,7 +25,7 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Verificar arquivos do projeto
+      - name: Verificar arquivos
         run: |
           ls -la
           ls -la app
@@ -33,11 +33,10 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
-       - name: Aceitar licenças Android
+      - name: Aceitar licenças Android
         shell: bash
         run: |
-          set +o pipefail
-          yes | sdkmanager --licenses
+          yes | sdkmanager --licenses || true
 
       - name: Instalar Android 35
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
@@ -52,4 +51,3 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-
